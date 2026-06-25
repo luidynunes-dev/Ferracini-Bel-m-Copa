@@ -47,12 +47,12 @@ export default function App() {
               Início
             </button>
           ) : (
-            <div className="hidden sm:block"></div>
+            <div className="w-10"></div>
           )}
         </div>
         
         {/* CENTERED BRAND LOGO */}
-        <div className="justify-self-center col-span-2 sm:col-span-1">
+        <div className="justify-self-center col-span-1">
           <button onClick={() => navigateTo('home')} className="flex items-center gap-1 group">
             <span className="font-serif tracking-[0.2em] text-2xl font-black uppercase text-neutral-950 group-hover:text-amber-900 transition-colors">
               FERRACINI
@@ -61,15 +61,8 @@ export default function App() {
           </button>
         </div>
 
-        {/* RIGHT ACTION STATUS */}
-        <div className="justify-self-end">
-          <button 
-            onClick={() => navigateTo('catalog')}
-            className="flex items-center gap-1.5 bg-white px-4 py-2 rounded-full text-xs font-bold border border-neutral-200/80 shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:border-neutral-350 hover:bg-neutral-50 transition-all text-neutral-800"
-          >
-            <span className="text-emerald-500 text-sm leading-none">💚</span>
-            Coleção 2026
-          </button>
+        {/* RIGHT SIDE EMPTY PLACEHOLDER TO KEEP BALANCED CENTER */}
+        <div className="justify-self-end w-10">
         </div>
       </header>
 
@@ -101,62 +94,37 @@ export default function App() {
                 CURADORIA EXCLUSIVA
               </div>
               
-              <h2 className="text-2xl sm:text-[2.2rem] font-serif text-white mb-2 tracking-tight leading-tight font-medium">
-                 {products.length} {products.length === 1 ? 'modelo selecionado' : 'modelos selecionados'} <br />
-                 <span className="italic text-[#FFCC00] mt-1 font-serif text-lg sm:text-xl block">pra surpreender</span>
-              </h2>
+
               
               <p className="text-neutral-400 text-xs sm:text-sm font-medium mb-8">
-                Social · Esporte Fino · Sapatênis · Sneaker · Bota
+                Social · Sapatênis · Mocassim
               </p>
 
               {/* CARD SHOWCASE CAROUSEL */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
-                {products.map((product) => (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 w-full">
+                {products.slice(0, 4).map((product) => (
                   <button 
                     key={product.id}
                     onClick={() => {
                       setSelectedCategory('Todos');
                       navigateTo('catalog');
                     }}
-                    className="relative w-full aspect-square bg-white rounded-2xl overflow-hidden group shadow-lg duration-300 hover:scale-[1.03] hover:shadow-xl focus:outline-none flex flex-col items-center justify-center p-2.5 border border-neutral-200/50"
+                    className="relative w-full aspect-square bg-white rounded-2xl overflow-hidden group shadow-lg duration-300 hover:scale-[1.03] hover:shadow-xl focus:outline-none flex flex-col items-center justify-center p-3 border border-neutral-200/50"
                   >
                     <img 
                       src={product.image} 
                       alt={product.name} 
-                      className="w-full h-full object-cover rounded-xl transition-transform duration-500" 
+                      className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105" 
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <div className="absolute bottom-2 left-2 right-2 flex justify-center z-10">
-                      <span className="bg-[#151515] text-[#FFCC00] text-[8px] sm:text-[9px] font-bold px-2 py-1 rounded-md line-clamp-1 shadow-sm text-center">
+                      <span className="bg-[#151515]/95 text-[#FFCC00] text-[9px] sm:text-[10px] font-bold px-2.5 py-1.5 rounded-md line-clamp-1 shadow-md text-center tracking-wider">
                         VER DETALHES
                       </span>
                     </div>
                   </button>
                 ))}
-
-                {/* VISUAL PRESENTATION PLACEHOLDERS FOR TEST (Representing future inventory cleanly) */}
-                <div className="relative w-full aspect-square bg-[#222] rounded-2xl overflow-hidden flex flex-col items-center justify-center border border-neutral-800 p-4">
-                  <div className="text-neutral-600 text-xs font-mono font-bold tracking-widest text-center uppercase">
-                    EM BREVE
-                  </div>
-                  <span className="text-[10px] text-neutral-500 mt-1">Novo Modelo</span>
-                </div>
-
-                <div className="relative w-full aspect-square bg-[#222] rounded-2xl overflow-hidden flex flex-col items-center justify-center border border-neutral-800 p-4">
-                  <div className="text-neutral-600 text-xs font-mono font-bold tracking-widest text-center uppercase">
-                    EM BREVE
-                  </div>
-                  <span className="text-[10px] text-neutral-500 mt-1">Novo Modelo</span>
-                </div>
-
-                <div className="relative w-full aspect-square bg-[#222] rounded-2xl overflow-hidden flex flex-col items-center justify-center border border-neutral-800 p-4">
-                  <div className="text-neutral-600 text-xs font-mono font-bold tracking-widest text-center uppercase">
-                    EM BREVE
-                  </div>
-                  <span className="text-[10px] text-neutral-500 mt-1">Novo Modelo</span>
-                </div>
               </div>
             </div>
           </div>
@@ -285,7 +253,7 @@ export default function App() {
 
           {filteredProducts.length === 0 && (
             <div className="text-center py-16 bg-white rounded-3xl border border-neutral-200 p-8">
-              <p className="text-neutral-500 font-semibold text-sm">Nenhum calçado nesta categoria durante a fase de testes.</p>
+              <p className="text-neutral-500 font-semibold text-sm">Nenhum calçado encontrado nesta categoria.</p>
               <button 
                 onClick={() => setSelectedCategory('Todos')}
                 className="mt-4 text-xs font-bold text-amber-800 underline uppercase tracking-wider"
